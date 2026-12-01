@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "GameDeal PostgreSQL",
+      "Group": "Servers",
+      "Host": "database",
+      "Port": 5432,
+      "MaintenanceDB": "gamedeal",
+      "Username": "gamedeal",
+      "SSLMode": "prefer"
+    }
+  }
+}

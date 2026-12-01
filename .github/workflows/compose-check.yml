@@ -1,0 +1,32 @@
+name: Проверка GameDeal
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test --prefix lab11-testing
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 120
+      - run: curl --fail http://127.0.0.1:8080/
+      - run: node --test lab11-testing/tests/integration/postgres-api.test.js
+        env:
+          GAMEDEAL_TEST_URL: http://127.0.0.1:8080
+      - run: |
+          docker compose restart server
+          docker compose up --wait --wait-timeout 120
+          curl --retry 5 --retry-all-errors --fail http://127.0.0.1:8080/api/offers/2 | jq -e '.data.status == "sold"'
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --volumes

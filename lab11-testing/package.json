@@ -1,0 +1,9 @@
+{
+  "name": "gamedeal-testing-suite",
+  "version": "1.0.0",
+  "description": "GameDeal project",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/unit/validation.test.js tests/unit/escrowCalculator.test.js tests/integration/offersApi.test.js tests/integration/dealsWorkflow.test.js"
+  }
+}

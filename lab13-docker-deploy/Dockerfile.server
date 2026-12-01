@@ -1,0 +1,10 @@
+FROM node:22-alpine
+ENV NODE_ENV=production
+WORKDIR /app/lab7-server
+COPY lab7-server/package.json lab7-server/package-lock.json ./
+RUN npm ci --omit=dev
+COPY --chown=node:node lab7-server/src ./src
+COPY --chown=node:node lab8-database/schema.sql lab8-database/catalog.sql lab8-database/seed.sql /app/lab8-database/
+USER node
+EXPOSE 5000
+CMD ["node", "src/server.js"]
